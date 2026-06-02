@@ -1,0 +1,9 @@
+# OPTIONAL: upload as /public_html/sky/.htaccess (parent folder)
+# Only if subdirectory .htaccess is ignored by the host
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^/sky/jpcapital/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^sky/jpcapital/(.*)$ /sky/jpcapital/index.html [L,QSA]
+</IfModule>

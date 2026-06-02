@@ -1,0 +1,395 @@
+/* Professional ERP sidebar */
+.erp-sidebar {
+  --sidebar-bg: #0b1220;
+  --sidebar-bg-alt: #111827;
+  --sidebar-border: rgba(148, 163, 184, 0.12);
+  --sidebar-text: rgba(248, 250, 252, 0.92);
+  --sidebar-text-muted: rgba(148, 163, 184, 0.85);
+  --sidebar-accent: #0ea5e9;
+  --sidebar-accent-soft: rgba(14, 165, 233, 0.14);
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active: rgba(14, 165, 233, 0.12);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-alt) 100%);
+}
+
+.erp-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--sidebar-border);
+  min-height: 72px;
+}
+
+.erp-sidebar__brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.erp-sidebar__brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #024271 0%, #0ea5e9 100%);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+}
+
+.erp-sidebar__brand-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.erp-sidebar__brand-title {
+  color: var(--sidebar-text);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.erp-sidebar__brand-subtitle {
+  color: var(--sidebar-text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.erp-sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 10px 8px;
+}
+
+.erp-sidebar__nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.erp-sidebar__nav::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+.erp-sidebar__section-label {
+  padding: 14px 12px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.65);
+}
+
+.erp-sidebar__headline {
+  padding: 16px 12px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sidebar-accent);
+}
+
+.erp-sidebar__footer {
+  border-top: 1px solid var(--sidebar-border);
+  padding: 14px 14px 16px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.erp-sidebar__user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sidebar-border);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.erp-sidebar__user-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(14, 165, 233, 0.25);
+}
+
+.erp-sidebar__user-name {
+  color: var(--sidebar-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.erp-sidebar__user-role {
+  color: var(--sidebar-text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.erp-sidebar__copyright {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.62rem;
+  color: rgba(148, 163, 184, 0.55);
+  font-weight: 500;
+}
+
+.erp-nav-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 42px;
+  padding: 8px 12px !important;
+  margin: 2px 0 !important;
+  border-radius: 10px !important;
+  color: var(--sidebar-text-muted) !important;
+  text-transform: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.erp-nav-item:hover {
+  background: var(--sidebar-hover) !important;
+  color: var(--sidebar-text) !important;
+}
+
+.erp-nav-item--active {
+  background: var(--sidebar-active) !important;
+  color: var(--sidebar-text) !important;
+  box-shadow: inset 3px 0 0 var(--sidebar-accent);
+}
+
+.erp-nav-item--parent-active {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--sidebar-text) !important;
+}
+
+.erp-nav-item--sub {
+  min-height: 36px;
+  padding: 6px 10px 6px 14px !important;
+  font-size: 0.8rem !important;
+}
+
+.erp-nav-item--sub.erp-nav-item--active {
+  box-shadow: inset 2px 0 0 var(--sidebar-accent);
+}
+
+.erp-nav-item__icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  transition: background 0.2s ease;
+}
+
+.erp-nav-item--active .erp-nav-item__icon-wrap,
+.erp-nav-item--parent-active .erp-nav-item__icon-wrap {
+  background: var(--sidebar-accent-soft);
+  color: #7dd3fc;
+}
+
+.erp-nav-item__title {
+  flex: 1;
+  text-align: left;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.erp-nav-item--active .erp-nav-item__title {
+  font-weight: 600;
+}
+
+.erp-nav-nested-list {
+  position: relative;
+  margin-left: 18px !important;
+  padding-left: 10px !important;
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+@keyframes slideInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  33% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  43% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.slider-text {
+  display: block;
+  opacity: 0;
+  position: absolute;
+  animation: slideInOut 9s infinite;
+}
+
+.slider-text:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.slider-text:nth-child(2) {
+  animation-delay: 3s;
+}
+
+.slider-text:nth-child(3) {
+  animation-delay: 6s;
+}
+
+/* Professional ERP top navbar */
+.erp-navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+  color: #0f172a !important;
+}
+
+.erp-navbar__toolbar {
+  min-height: 68px !important;
+  padding-left: 16px !important;
+  padding-right: 20px !important;
+}
+
+.erp-navbar__menu-btn {
+  color: #024271 !important;
+  background: rgba(2, 66, 113, 0.06) !important;
+  border: 1px solid rgba(2, 66, 113, 0.08);
+  margin-right: 12px !important;
+}
+
+.erp-navbar__menu-btn:hover {
+  background: rgba(2, 66, 113, 0.1) !important;
+}
+
+.erp-navbar__page-meta {
+  min-width: 0;
+}
+
+.erp-navbar__page-title {
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em;
+}
+
+.erp-navbar__breadcrumb {
+  font-size: 0.72rem !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+}
+
+.erp-navbar__center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.erp-navbar__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(2, 66, 113, 0.1);
+  background: rgba(2, 66, 113, 0.04);
+  color: #024271;
+}
+
+.erp-navbar__pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.erp-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.erp-navbar__icon-btn {
+  color: #475569 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  background: #fff !important;
+}
+
+.erp-navbar__icon-btn:hover {
+  color: #024271 !important;
+  background: rgba(2, 66, 113, 0.04) !important;
+}
+
+.erp-navbar__profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.erp-navbar__profile:hover {
+  border-color: rgba(2, 66, 113, 0.18);
+  box-shadow: 0 4px 14px rgba(2, 66, 113, 0.08);
+}
+
+.erp-navbar__profile-name {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.2 !important;
+}
+
+.erp-navbar__profile-role {
+  font-size: 0.68rem !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}

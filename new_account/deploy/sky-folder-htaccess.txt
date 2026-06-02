@@ -1,0 +1,12 @@
+# Upload as: /home/finance.skytechsl.com/public_html/sky/.htaccess
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteRule ^jpcapital/backend/ - [L]
+  RewriteRule ^jpcapital/assets/ - [L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^jpcapital/(.*)$ /sky/jpcapital/index.html [L,QSA]
+</IfModule>

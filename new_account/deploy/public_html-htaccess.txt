@@ -1,0 +1,18 @@
+# REQUIRED for clean URLs on refresh (/sky/jpcapital/dashboard)
+# Upload this file as: /home/finance.skytechsl.com/public_html/.htaccess
+# (merge with existing rules if you already have a root .htaccess)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Do not break Laravel backend
+  RewriteRule ^sky/jpcapital/backend/ - [L]
+
+  # Serve built frontend assets
+  RewriteRule ^sky/jpcapital/assets/ - [L]
+
+  # SPA: /sky/jpcapital/dashboard -> index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^sky/jpcapital/(.*)$ /sky/jpcapital/index.html [L,QSA]
+</IfModule>
