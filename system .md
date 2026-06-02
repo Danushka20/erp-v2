@@ -1,4 +1,4 @@
-# ERP System - AI Agent Guidelines
+# ERP System - system  Guidelines
 
 This is a comprehensive accounting and inventory **ERP system** with a **monorepo structure**. Use these guidelines to be immediately productive.
 
